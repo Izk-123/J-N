@@ -1,5 +1,6 @@
 from django.contrib import admin
 from django.utils.html import format_html
+from django.utils.safestring import mark_safe          # ✅ added
 from unfold.admin import ModelAdmin
 from unfold.decorators import display
 
@@ -26,7 +27,8 @@ class ContactMessageAdmin(ModelAdmin):
 
     @display(description='Subject')
     def display_subject(self, obj):
-        return obj.subject or format_html('<em style="color:#aaa;">General enquiry</em>')
+        # ✅ FIX: use mark_safe (no placeholder needed) instead of format_html
+        return obj.subject or mark_safe('<em style="color:#aaa;">General enquiry</em>')
 
     @display(description='Status')
     def display_status(self, obj):
