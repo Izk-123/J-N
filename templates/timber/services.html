@@ -1,0 +1,11 @@
+{% extends 'timber/base_timber.html' %}
+{% block title %}Our services{% endblock %}
+{% block content %}
+<header class="head"{% if tsite.hero_image %} style="background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.72)),url('{{ tsite.hero_image.url }}') center/cover"{% endif %}><div class="container"><h1 class="display">Our services</h1><p>Tell us what you are building and we will advise on the work your timber needs.</p></div></header>
+<section class="sec"><div class="container">
+<div class="grid">{% for s in services %}
+<article class="card">{% if s.image %}<img src="{{ s.image.url }}" alt="{{ s.name }}">{% endif %}
+<div><h3>{{ s.name }}</h3><p>{{ s.summary }}</p>{% if s.description %}<details><summary>More about this service</summary>{{ s.description|linebreaks }}</details>{% endif %}{% if s.price_note %}<p><strong>{{ s.price_note }}</strong></p>{% endif %}<a href="{% url 'timber:contact' %}" class="btn-p">Get a quote</a></div></article>
+{% empty %}<p>No services are listed yet. <a href="{% url 'timber:contact' %}">Contact us</a> to ask.</p>{% endfor %}</div>
+</div></section>
+{% endblock %}
