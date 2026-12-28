@@ -5,7 +5,7 @@ from unfold.decorators import display
 from unfold.contrib.forms.widgets import WysiwygWidget
 from django import forms
 
-from .models import TimberSettings, TimberCategory, TimberProduct, TimberProject
+from .models import TimberSettings, TimberCategory, TimberProduct, TimberProject, TimberService
 
 
 class TimberSettingsForm(forms.ModelForm):
@@ -72,3 +72,11 @@ class TimberProjectAdmin(ModelAdmin):
         if obj.cover_image and obj.cover_image.name:
             return format_html('<img src="{}" style="height:38px;width:56px;object-fit:cover;border-radius:4px;">', obj.cover_image.url)
         return '🌲'
+
+
+@admin.register(TimberService)
+class TimberServiceAdmin(ModelAdmin):
+    list_display = ('name', 'order', 'is_featured', 'is_active')
+    list_editable = ('order', 'is_featured', 'is_active')
+    prepopulated_fields = {'slug': ('name',)}
+    search_fields = ('name',)

@@ -95,3 +95,20 @@ class TimberProject(models.Model):
 
     def __str__(self):
         return self.title
+
+class TimberService(models.Model):
+    name        = models.CharField(max_length=200)
+    slug        = models.SlugField(unique=True)
+    summary     = models.CharField(max_length=300, help_text="One or two sentences shown on cards")
+    description = models.TextField(blank=True)
+    image       = models.ImageField(upload_to='timber/services/', blank=True, null=True)
+    price_note  = models.CharField(max_length=100, blank=True, help_text="Optional, e.g. Priced per cubic metre")
+    order       = models.PositiveIntegerField(default=0, help_text="Lower numbers show first")
+    is_featured = models.BooleanField(default=False, help_text="Show on the home page")
+    is_active   = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ['order', 'name']
+
+    def __str__(self):
+        return self.name

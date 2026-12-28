@@ -1,5 +1,5 @@
 from django.views.generic import TemplateView, ListView
-from .models import TimberSettings, TimberProduct, TimberCategory, TimberProject
+from .models import TimberSettings, TimberProduct, TimberCategory, TimberProject, TimberService
 
 
 class TimberMixin:
@@ -17,6 +17,7 @@ class TimberHomeView(TimberMixin, TemplateView):
         ctx['featured_products'] = TimberProduct.objects.filter(is_featured=True, is_active=True)[:6]
         ctx['featured_projects'] = TimberProject.objects.filter(is_featured=True)[:3]
         ctx['categories'] = TimberCategory.objects.all()
+        ctx['services'] = TimberService.objects.filter(is_featured=True, is_active=True)[:3]
         return ctx
 
 
@@ -50,3 +51,9 @@ class TimberProjectsView(TimberMixin, ListView):
 
 class TimberContactView(TimberMixin, TemplateView):
     template_name = 'timber/contact.html'
+
+
+class TimberServicesView(TimberMixin, ListView):
+    template_name = 'timber/services.html'
+    context_object_name = 'services'
+    queryset = TimberService.objects.filter(is_active=True)

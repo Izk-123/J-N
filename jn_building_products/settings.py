@@ -262,6 +262,11 @@ UNFOLD = {
                         "link": reverse_lazy("admin:timber_timbersettings_changelist"),
                     },
                     {
+                        "title": "Timber Services",
+                        "icon": "carpenter",
+                        "link": reverse_lazy("admin:timber_timberservice_changelist"),
+                    },
+                    {
                         "title": "Timber Products",
                         "icon": "forest",
                         "link": reverse_lazy("admin:timber_timberproduct_changelist"),
